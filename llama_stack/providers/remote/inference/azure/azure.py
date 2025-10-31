@@ -53,12 +53,12 @@ class AzureInferenceAdapter(OpenAIMixin, LiteLLMOpenAIMixin):
                 params["api_base"] = provider_data.azure_api_base
             if getattr(provider_data, "azure_api_version", None):
                 params["api_version"] = provider_data.azure_api_version
-            if getattr(provider_data, "azure_api_type", None):
-                params["api_type"] = provider_data.azure_api_type
+            # if getattr(provider_data, "azure_api_type", None):
+            #     params["api_type"] = provider_data.azure_api_type
         else:
             params["api_key"] = self.config.api_key.get_secret_value()
             params["api_base"] = str(self.config.api_base)
             params["api_version"] = self.config.api_version
-            params["api_type"] = self.config.api_type
+            # params["api_type"] = self.config.api_type
 
         return params

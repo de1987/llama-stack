@@ -14,9 +14,11 @@ from llama_stack.schema_utils import json_schema_type
 
 class AzureProviderDataValidator(BaseModel):
     azure_api_key: SecretStr = Field(
+        default=None,
         description="Azure API key for Azure",
     )
     azure_api_base: HttpUrl = Field(
+        default=None,
         description="Azure API base for Azure (e.g., https://your-resource-name.openai.azure.com)",
     )
     azure_api_version: str | None = Field(
@@ -24,7 +26,7 @@ class AzureProviderDataValidator(BaseModel):
         description="Azure API version for Azure (e.g., 2024-06-01)",
     )
     azure_api_type: str | None = Field(
-        default="azure",
+        default=None,
         description="Azure API type for Azure (e.g., azure)",
     )
 
